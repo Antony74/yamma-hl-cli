@@ -1,5 +1,5 @@
 {
-    "name": "yamma-cli",
+    "name": "yamma-hl-cli",
     "version": "1.0.0",
     "main": "dist/src/index.js",
     "bin": {
