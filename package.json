@@ -1,5 +1,5 @@
 {
-    "name": "yamma-cli",
+    "name": "yamma-hl-cli",
     "version": "1.0.0",
     "main": "dist/src/index.js",
     "bin": {
@@ -16,15 +16,15 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Antony74/yamma-unifier.git"
+        "url": "git+https://github.com/Antony74/yamma-hl-cli.git"
     },
     "keywords": [],
     "author": "Antony74",
     "license": "MIT",
     "bugs": {
-        "url": "https://github.com/Antony74/yamma-unifier/issues"
+        "url": "https://github.com/Antony74/yamma-hl-cli/issues"
     },
-    "homepage": "https://github.com/Antony74/yamma-unifier#readme",
+    "homepage": "https://github.com/Antony74/yamma-hl-cli#readme",
     "description": "Command line interface for Yamma's unifier (Yamma's A MetaMath proof Assistant)",
     "dependencies": {
         "picocolors": "^1.1.1",

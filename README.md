@@ -1,4 +1,4 @@
-# yamma-cli
+# yamma-hl-cli
 
 Command line interface (CLI) for the [Yamma](https://github.com/glacode/yamma) unifier and for working with [Metamath](https://us.metamath.org/) (.mm) and Metamath proof (.mmp) files.
 
@@ -12,10 +12,10 @@ It has been developed alongside [yamma-hl-api](https://github.com/Antony74/yamma
 
 Requires NodeJS - https://nodejs.org
 
-With NodeJS installed, the command to install yamma-cli is
+With NodeJS installed, the command to install yamma-hl-cli is
 
 ``` shell
-npm install --global yamma-cli
+npm install --global yamma-hl-cli
 ```
 
 ## Obtaining Metamath (.mm) files
