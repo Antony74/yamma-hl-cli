@@ -37,6 +37,7 @@
         "@types/node": "^26.6.5",
         "@types/yargs": "^17.0.35",
         "@vitest/coverage-v8": "^5.0.4",
+        "execute-cmd": "^1.0.0",
         "mustache": "^4.2.0",
         "prettier": "^3.9.10",
         "rimraf": "^6.1.4",

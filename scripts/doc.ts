@@ -3,7 +3,7 @@ import path from 'path';
 
 import mustache from 'mustache';
 
-import { execCmd } from './execCmd';
+import { executeCmd } from 'execute-cmd';
 import { examples } from '../src/parseArgs';
 
 const templateFilename = path.join(__dirname, 'template.md');
@@ -32,7 +32,7 @@ const main = async () => {
 
     const helpData = await Promise.all(
         namedCommands.map(async ([name, cmd]) => {
-            const data = await execCmd(cmd, { cwd: rootDir });
+            const data = await executeCmd(cmd, { cwd: rootDir });
             return [
                 name,
                 data
