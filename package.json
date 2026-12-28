@@ -49,6 +49,7 @@
         "@types/yargs": "^17.0.35",
         "@vitest/coverage-v8": "^5.1.2",
         "eslint": "^10.17.0",
+        "eslint-plugin-unicorn": "^81.0.2",
         "execute-cmd": "^1.0.0",
         "globals": "^17.15.1",
         "mustache": "^4.2.0",

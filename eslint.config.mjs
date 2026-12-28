@@ -2,12 +2,15 @@ import eslint from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import unicorn from 'eslint-plugin-unicorn';
 
 export default defineConfig(
     globalIgnores(['coverage', 'dist', 'docs', 'yamma']),
     eslint.configs.recommended,
     tseslint.configs.recommended,
     {
+        plugins: { unicorn },
+
         rules: {
             curly: 'error',
             eqeqeq: 'error',
@@ -21,6 +24,7 @@ export default defineConfig(
                     varsIgnorePattern: '^_',
                 },
             ],
+            'unicorn/switch-case-braces': ['error', 'always'],
         },
     },
     {

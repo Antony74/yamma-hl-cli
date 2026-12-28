@@ -72,10 +72,10 @@ export const cli = async () => {
                 await get(unifier, args.proofIds);
                 break;
             }
-            case 'truncate':
+            case 'truncate': {
                 info(`parsing ${mmFile}`);
                 switch (args.subCommand) {
-                    case 'before':
+                    case 'before': {
                         {
                             const result = truncateBefore(
                                 mmData,
@@ -86,7 +86,8 @@ export const cli = async () => {
                             await fsp.writeFile(mmFile, result);
                         }
                         break;
-                    case 'after':
+                    }
+                    case 'after': {
                         {
                             const result = truncateAfter(
                                 mmData,
@@ -97,7 +98,8 @@ export const cli = async () => {
                             await fsp.writeFile(mmFile, result);
                         }
                         break;
-                    case 'count':
+                    }
+                    case 'count': {
                         {
                             const result = truncateCount(
                                 mmData,
@@ -108,8 +110,10 @@ export const cli = async () => {
                             await fsp.writeFile(mmFile, result);
                         }
                         break;
+                    }
                 }
                 break;
+            }
             case 'compress':
             case 'decompress': {
                 config.mm.progressCallback = (message) => {
@@ -129,8 +133,9 @@ export const cli = async () => {
                 await fsp.writeFile(mmFile, result);
                 break;
             }
-            default:
+            default: {
                 throw new Error(`${command} is not implemented`);
+            }
         }
 
         pollMemory(true);

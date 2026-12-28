@@ -218,28 +218,31 @@ export const parseArgs = (argv: string[]): Args => {
         .parseSync();
 
     switch (parsed.command) {
-        case 'get':
+        case 'get': {
             return {
                 command: 'get',
                 mmFile: parsed.mmFile as string,
                 proofIds: parsed.proofIds as string[],
                 all: parsed.all ? true : false,
             };
-        case 'compress':
+        }
+        case 'compress': {
             return {
                 command: 'compress',
                 mmFile: parsed.mmFile as string,
                 proofIds: parsed.proofIds as string[],
                 all: parsed.all ? true : false,
             };
-        case 'decompress':
+        }
+        case 'decompress': {
             return {
                 command: 'decompress',
                 mmFile: parsed.mmFile as string,
                 proofIds: parsed.proofIds as string[],
                 all: parsed.all ? true : false,
             };
-        case 'truncate':
+        }
+        case 'truncate': {
             const optionCount = [
                 parsed.before,
                 parsed.after,
@@ -285,13 +288,15 @@ export const parseArgs = (argv: string[]): Args => {
                     proofIdOrCount: countString,
                 };
             }
+        }
         case 'unify':
-        default:
+        default: {
             return {
                 command: 'unify',
                 mmFile: parsed.mmFile as string,
                 mmpFiles: parsed.mmpFiles as string[],
                 singleThread: parsed.singleThread ? true : false,
             };
+        }
     }
 };
