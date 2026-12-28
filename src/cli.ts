@@ -7,9 +7,7 @@ import {
     truncateBefore,
     truncateAfter,
     truncateCount,
-    UnifierConfig,
     decompress,
-    ApiProgressCallback,
     UnifierConfigComplete,
     defaultConfig,
 } from 'yamma-hl-api';

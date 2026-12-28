@@ -59,11 +59,13 @@ As we can see from from the --help text, the `yamma` command has five sub-comman
 ```
 {{{helpCompress}}}
 ```
+
 ### yamma decompress
 
 ```
 {{{helpDecompress}}}
 ```
+
 ### yamma truncate
 
 ```
