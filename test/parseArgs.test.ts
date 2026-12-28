@@ -201,8 +201,7 @@ describe('parseArgs', () => {
             vi.resetAllMocks();
 
             const exitSpy = vi
-                .spyOn(process, 'exit')
-                .mockImplementation((() => {}) as never);
+                .spyOn(process, 'exit');
 
             const errorSpy = vi
                 .spyOn(console, 'error')
@@ -211,15 +210,18 @@ describe('parseArgs', () => {
             const result = parseArgs(cmd.split(' '));
 
             switch (outcome) {
-                case 'return':
-                    expect(exitSpy).toBeCalledTimes(0);
+                case 'return': {
+                    expect(exitSpy).toHaveBeenCalledTimes(0);
                     expect(result).toEqual(expected);
                     break;
-                case 'exit':
-                    expect(errorSpy).toBeCalledWith(expected.logString);
+                }
+                case 'exit': {
+                    expect(errorSpy).toHaveBeenCalledWith(expected.logString);
                     break;
-                default:
+                }
+                default: {
                     expect(true).toEqual(false);
+                }
             }
         });
     });

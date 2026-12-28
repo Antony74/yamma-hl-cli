@@ -2,12 +2,16 @@
     "name": "yamma-hl-cli",
     "version": "1.1.0",
     "main": "dist/src/index.js",
+    "files": [
+        "dist/src"
+    ],
     "bin": {
         "yamma": "dist/src/index.js"
     },
     "scripts": {
         "doc": "tsx scripts/doc.ts",
         "build": "rimraf dist && tsc",
+        "prepublishOnly": "npm run build",
         "prettier": "prettier --write .",
         "profile": "npm run build && tsx scripts/profile.ts",
         "start": "tsx src/index.ts",
