@@ -1,6 +1,6 @@
 {
     "name": "yamma-hl-cli",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "main": "dist/src/index.js",
     "bin": {
         "yamma": "dist/src/index.js"
@@ -18,7 +18,16 @@
         "type": "git",
         "url": "git+https://github.com/Antony74/yamma-unifier.git"
     },
-    "keywords": [],
+    "keywords": [
+        "metamath",
+        "yamma",
+        "theorem-proving",
+        "formal-verification",
+        "formal-proof",
+        "mathematics",
+        "unification",
+        "unifier"
+    ],
     "author": "Antony74",
     "license": "MIT",
     "bugs": {
@@ -29,7 +38,7 @@
     "dependencies": {
         "picocolors": "^1.1.1",
         "pretty-ms": "^9.3.1",
-        "yamma-hl-api": "^1.0.2",
+        "yamma-hl-api": "file://../yamma-hl-api",
         "yargs": "^18.2.0"
     },
     "devDependencies": {
