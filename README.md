@@ -2,7 +2,7 @@
 
 Command line interface (CLI) for the [Yamma](https://github.com/glacode/yamma) unifier and for working with [Metamath](https://us.metamath.org/) (.mm) and Metamath proof (.mmp) files.
 
-***Y***amma's ***a*** ***M***eta***m***ath proof ***a***ssistant for Visual Studio Code.
+***Y***amma's _**a**_ ***M***eta***m***ath proof ***a***ssistant for Visual Studio Code.
 
 This package allows it's unifier functionality to the accessed from the command line.
 
@@ -14,7 +14,7 @@ Requires NodeJS - https://nodejs.org
 
 With NodeJS installed, the command to install yamma-hl-cli is
 
-``` shell
+```shell
 npm install --global yamma-hl-cli
 ```
 
@@ -24,13 +24,13 @@ These can be found in the Metamath repository - https://github.com/metamath/set.
 
 [demo0.mm](https://github.com/metamath/set.mm/blob/develop/demo0.mm) is a nice simple example of a .mm file and, since the aim is to use the CLI here, it can be obtained with the following curl command
 
-``` shell
+```shell
 curl -L https://github.com/metamath/set.mm/raw/refs/heads/develop/demo0.mm -O
 ```
 
 [set.mm](https://github.com/metamath/set.mm/blob/develop/set.mm) is the most commonly used and largest .mm file - 49MB at the time of writing - and can be obtained with the following curl command
 
-``` shell
+```shell
 curl -L https://github.com/metamath/set.mm/raw/refs/heads/develop/set.mm -O
 ```
 
@@ -44,6 +44,8 @@ Commands:
                                                                     [aliases: u]
   yamma get <mmFile> [proofIds...]          Get proofs and create .mmp files
                                                                     [aliases: g]
+  yamma compress <mmFile> [proofIds...]     Compress proofs in .mm  [aliases: c]
+  yamma decompress <mmFile> [proofIds...]   Decompress proofs in .mm[aliases: d]
   yamma truncate <mmFile> <proofIdOrCount>  Truncate .mm file       [aliases: t]
 
 Options:
@@ -51,7 +53,7 @@ Options:
   --version  Show version number                                       [boolean]
 ```
 
-As we can see from from the --help text, the `yamma` command has five sub-commands.  These are documented below.
+As we can see from from the --help text, the `yamma` command has five sub-commands. These are documented below.
 
 ### yamma get
 
@@ -96,6 +98,48 @@ Examples:
   yamma unify set.mm impt.mmp dju1p1e2.mmp
 ```
 
+### yamma compress
+
+```
+yamma compress <mmFile> [proofIds...]
+
+Compress proofs in .mm
+
+Positionals:
+  mmFile    A .mm file                                       [string] [required]
+  proofIds  Zero or more proof identifiers from the .mm file
+                                                           [array] [default: []]
+
+Options:
+  --help     Show help                                                 [boolean]
+  --version  Show version number                                       [boolean]
+  --all      Compress all(!) proofs
+
+Examples:
+  yamma compress demo0.mm th1
+  yamma compress set.mm impt dju1p1e2
+```
+### yamma decompress
+
+```
+yamma decompress <mmFile> [proofIds...]
+
+Decompress proofs in .mm
+
+Positionals:
+  mmFile    A .mm file                                       [string] [required]
+  proofIds  Zero or more proof identifiers from the .mm file
+                                                           [array] [default: []]
+
+Options:
+  --help     Show help                                                 [boolean]
+  --version  Show version number                                       [boolean]
+  --all      Decompress all(!) proofs
+
+Examples:
+  yamma decompress demo0.mm th1
+  yamma decompress set.mm impt dju1p1e2
+```
 ### yamma truncate
 
 ```

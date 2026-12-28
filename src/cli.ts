@@ -8,6 +8,10 @@ import {
     truncateAfter,
     truncateCount,
     UnifierConfig,
+    decompress,
+    ApiProgressCallback,
+    UnifierConfigComplete,
+    defaultConfig,
 } from 'yamma-hl-api';
 
 import { createUnifierWithProgress } from './createUnifierWithProgress';
@@ -29,8 +33,10 @@ export const cli = async () => {
     const args = parseArgs(process.argv);
     const { mmFile, command } = args;
 
-    const config: UnifierConfig = {
+    const config: UnifierConfigComplete = {
+        ...defaultConfig,
         mm: {
+            ...defaultConfig.mm,
             createMmParser: createMmParserAndMonitor,
         },
     };
@@ -106,21 +112,25 @@ export const cli = async () => {
                         break;
                 }
                 break;
-            // case 'compress':
-            // case 'decompress': {
-            //     info(`parsing ${mmFile}`);
-            //     const result = compressOrDecompressProofs(
-            //         command,
-            //         mmData,
-            //         args.proofIds,
-            //         args.all,
-            //         config,
-            //         (label) => info(`${command}ing ${label}`),
-            //     );
-            //     info(`writing ${mmFile}`);
-            //     await fsp.writeFile(mmFile, result);
-            //     break;
-            // }
+            case 'compress':
+            case 'decompress': {
+                config.mm.progressCallback = (message) => {
+                    if (message.kind === 'compression') {
+                        info(`${command}ing ${message.label}`);
+                    }
+                };
+
+                info(`parsing ${mmFile}`);
+                const result = decompress(
+                    mmData,
+                    args.proofIds,
+                    args.all,
+                    config,
+                );
+                info(`writing ${mmFile}`);
+                await fsp.writeFile(mmFile, result);
+                break;
+            }
             default:
                 throw new Error(`${command} is not implemented`);
         }
