@@ -12,7 +12,7 @@
         "profile": "npm run build && tsx scripts/profile.ts",
         "start": "tsx src/index.ts",
         "test": "vitest",
-        "test:coverage": "vitest --coverage"
+        "coverage": "vitest --coverage"
     },
     "repository": {
         "type": "git",

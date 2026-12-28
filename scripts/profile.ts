@@ -1,7 +1,7 @@
 import { spawn } from 'child_process';
 import fsp from 'fs/promises';
 import path from 'path';
-import { execCmd } from './execCmd';
+import { executeCmd } from 'execute-cmd';
 
 const profileCmd = `node --inspect --prof dist/index.js unify /set.mm/set.mm`;
 
@@ -43,7 +43,7 @@ const main = async () => {
                 __dirname,
                 item.replace('isolate-', 'profile-').replace('.log', '.txt'),
             );
-            await execCmd(
+            await executeCmd(
                 `node --prof-process ${logFilename} > ${profileFilename}`,
             );
         }

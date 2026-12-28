@@ -2,7 +2,7 @@ import * as color from 'picocolors';
 
 import {
     Unifier,
-    ProgressCallback,
+    ApiProgressCallback,
     createUnifier,
     ProvableStatement,
 } from 'yamma-hl-api';
@@ -29,7 +29,7 @@ export const createUnifierWithProgress = (
         pollMemory();
     };
 
-    const progressCallback: ProgressCallback = (message) => {
+    const progressCallback: ApiProgressCallback = (message) => {
         if (message.kind === 'progress') {
             setProgress(
                 message.index / message.count,
