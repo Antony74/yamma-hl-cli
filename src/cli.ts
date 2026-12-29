@@ -10,6 +10,7 @@ import {
     decompress,
     UnifierConfigComplete,
     defaultConfig,
+    compress,
 } from 'yamma-hl-api';
 
 import { createUnifierWithProgress } from './createUnifierWithProgress';
@@ -45,6 +46,14 @@ export const cli = async () => {
             encoding: 'utf-8',
         });
 
+        if (command === 'compress' || command === 'decompress') {
+            config.mm.progressCallback = (message) => {
+                if (message.kind === 'compression') {
+                    info(`${command}ing ${message.label}`);
+                }
+            };
+        }
+
         switch (command) {
             case 'unify': {
                 const unifier = createUnifierWithProgress(
@@ -76,59 +85,62 @@ export const cli = async () => {
                 info(`parsing ${mmFile}`);
                 switch (args.subCommand) {
                     case 'before': {
-                        {
-                            const result = truncateBefore(
-                                mmData,
-                                args.proofIdOrCount,
-                                config,
-                            );
-                            info(`writing ${mmFile}`);
-                            await fsp.writeFile(mmFile, result);
-                        }
+                        const result = truncateBefore(
+                            mmData,
+                            args.proofIdOrCount,
+                            config,
+                        );
+                        info(`writing ${mmFile}`);
+                        await fsp.writeFile(mmFile, result);
                         break;
                     }
                     case 'after': {
-                        {
-                            const result = truncateAfter(
-                                mmData,
-                                args.proofIdOrCount,
-                                config,
-                            );
-                            info(`writing ${mmFile}`);
-                            await fsp.writeFile(mmFile, result);
-                        }
+                        const result = truncateAfter(
+                            mmData,
+                            args.proofIdOrCount,
+                            config,
+                        );
+                        info(`writing ${mmFile}`);
+                        await fsp.writeFile(mmFile, result);
                         break;
                     }
                     case 'count': {
-                        {
-                            const result = truncateCount(
-                                mmData,
-                                parseInt(args.proofIdOrCount),
-                                config,
-                            );
-                            info(`writing ${mmFile}`);
-                            await fsp.writeFile(mmFile, result);
-                        }
+                        const result = truncateCount(
+                            mmData,
+                            parseInt(args.proofIdOrCount),
+                            config,
+                        );
+                        info(`writing ${mmFile}`);
+                        await fsp.writeFile(mmFile, result);
                         break;
                     }
                 }
                 break;
             }
-            case 'compress':
-            case 'decompress': {
-                config.mm.progressCallback = (message) => {
-                    if (message.kind === 'compression') {
-                        info(`${command}ing ${message.label}`);
-                    }
-                };
-
+            case 'compress': {
                 info(`parsing ${mmFile}`);
+
+                const result = compress(
+                    mmData,
+                    args.proofIds,
+                    args.all,
+                    config,
+                );
+
+                info(`writing ${mmFile}`);
+                await fsp.writeFile(mmFile, result);
+                break;
+            }
+            case 'decompress': {
+                info(`parsing ${mmFile}`);
+
                 const result = decompress(
                     mmData,
                     args.proofIds,
                     args.all,
                     config,
                 );
+
                 info(`writing ${mmFile}`);
                 await fsp.writeFile(mmFile, result);
                 break;
