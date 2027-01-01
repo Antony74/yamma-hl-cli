@@ -46,10 +46,13 @@ export const cli = async () => {
             encoding: 'utf-8',
         });
 
+        let compressCount = 0;
+
         if (command === 'compress' || command === 'decompress') {
             config.mm.progressCallback = (message) => {
                 if (message.kind === 'compression') {
                     info(`${command}ing ${message.label}`);
+                    ++compressCount;
                 }
             };
         }
@@ -129,6 +132,7 @@ export const cli = async () => {
 
                 info(`writing ${mmFile}`);
                 await fsp.writeFile(mmFile, result);
+                info(`${compressCount} proof(s) compressed`);
                 break;
             }
             case 'decompress': {
@@ -143,6 +147,7 @@ export const cli = async () => {
 
                 info(`writing ${mmFile}`);
                 await fsp.writeFile(mmFile, result);
+                info(`${compressCount} proof(s) decompressed`);
                 break;
             }
             default: {
